@@ -7,7 +7,10 @@ const { settings, Bot, warn } = vi.hoisted(() => ({
 }));
 vi.mock('vscode', () => ({ window: { showWarningMessage: warn }, DiagnosticSeverity: { Error: 0, Warning: 1, Information: 2, Hint: 3 } }));
 vi.mock('grammy', () => ({ Bot }));
-vi.mock('../src/config/settings', () => ({ readTelecodeSettings: () => settings }));
+vi.mock('../src/config/settings', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/config/settings')>()),
+  readTelecodeSettings: () => settings,
+}));
 vi.mock('../src/services/i18n', () => ({ i18n: { t: {}, setLanguage: vi.fn() } }));
 import { TelegramChannel } from '../src/channels/telegram/channel';
 

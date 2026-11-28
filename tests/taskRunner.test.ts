@@ -12,6 +12,10 @@ const { createRuntimeMock } = vi.hoisted(() => ({
 vi.mock("../src/engine/createRuntime", () => ({
 	createRuntime: createRuntimeMock,
 }));
+vi.mock("vscode", () => ({
+	workspace: { workspaceFolders: [] },
+	DiagnosticSeverity: { Error: 0, Warning: 1, Information: 2, Hint: 3 },
+}));
 
 import { TaskRunner } from "../src/agent/taskRunner";
 

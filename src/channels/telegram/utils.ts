@@ -51,7 +51,7 @@ export function describeRuntimePhase(message: string, t: Translations): string |
   if (normalized.startsWith('llm_config')) {
     return t.tg_phase_preparing;
   }
-  if (normalized.startsWith('agent_start')) {
+  if (normalized.startsWith('agent_start') || normalized.startsWith('subagent')) {
      return t.tg_phase_running_agent;
   }
   if (normalized.startsWith('turn_start')) {

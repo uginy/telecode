@@ -41,6 +41,7 @@ You bring your own model API key, or run tasks on a subscription through a local
 - **Remote Control Channels**: Use Telegram and WhatsApp channels for remote task execution from your phone.
 - **Multi-Provider AI**: Pick a provider from a grouped list: OpenRouter, OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, Mistral, Groq, Cerebras, Moonshot, Kimi For Coding, MiniMax, Z.AI, Fireworks, Together, local Ollama and LM Studio, or any OpenAI-compatible server. Each provider keeps its own API key.
 - **Subscriptions through local CLIs**: Claude Code, Codex and Antigravity run the task on the plan you are signed in to in that CLI. See [Subscriptions (local CLIs)](#subscriptions-local-clis).
+- **Parallel sub-agents**: Ask to check the project "from several angles" and the agent starts up to 5 read-only sub-agents at once, each on its own provider, model and reasoning level, then merges their reports into one answer. Works with any provider, CLIs included. See [Sub-agents](#sub-agents).
 - **Live model lists**: Models load from the provider's API when you pick the provider, newest first, so new releases show up without an extension update.
 - **Per-model reasoning**: The Reasoning list shows the levels the selected model supports (`off` to `max`).
 - **Structured Logs UI**:
@@ -100,7 +101,24 @@ The CLI takes the whole task with its own tools, and its session continues from 
 | Balanced | `--permission-mode auto`            | `sandbox_mode="workspace-write"`               | `--mode auto`                     |
 | Power    | `--permission-mode bypassPermissions` | `--dangerously-bypass-approvals-and-sandbox` | `--dangerously-skip-permissions`  |
 
-With a CLI provider, TeleCode's own tools, prompt stack (project memory and rules, response style), `maxSteps`, steering and image attachments do not apply. Check that your provider's terms allow this use of your plan.
+With a CLI provider, TeleCode's own tools, prompt stack (project memory and rules, response style), `maxSteps`, steering and image attachments do not apply. [Sub-agents](#sub-agents) do work. Check that your provider's terms allow this use of your plan.
+
+### Sub-agents
+
+For tasks that benefit from independent looks, the agent can split the work between up to **5 sub-agents running in parallel**, for example security, performance and tests, each on a different provider or model. It works the same in VS Code, Telegram and WhatsApp, and with any provider, CLIs included.
+
+```text
+Review src/auth from several angles: security on codex, readability on claude-code with model haiku, low reasoning. Keep it short.
+```
+
+- The agent decides when to use them. You can also name the roles, providers, models and reasoning levels in the task.
+- Sub-agents are **read-only**: they read and search files but cannot edit, run commands or start sub-agents of their own. CLI sub-agents run in the Strict permission mode.
+- Omitted provider, model or reasoning default to yours. Only providers that can run are offered: yours, the installed CLIs, and API providers with a saved key.
+- Each sub-agent stops after 10 minutes; the agent gets the last 4,000 characters of each report and writes the final answer. A failed sub-agent shows its error and does not stop the others.
+- Stopping the task stops all sub-agents. With an API provider, messages sent while they run are passed on with their reports.
+- Sub-agents run once per task, and each one is a separate model run, so a review with several sub-agents costs that much more.
+
+Under the hood the agent ends its reply with a `telecode-agents` JSON block, which TeleCode hides, runs and answers with the reports in the same session.
 
 ### Telegram
 
@@ -210,7 +228,7 @@ Notes:
 ## 🧱 Architecture
 
 TeleCode uses `@earendil-works/pi-agent-core` and `@earendil-works/pi-ai`.
-`src/extension.ts` wires the VS Code UI, lifecycle and channel controllers. Tools live in `src/tools/definitions/`; Telegram and WhatsApp use shared runtime and task queue helpers.
+`src/extension.ts` wires the VS Code UI, lifecycle and channel controllers. Tools live in `src/tools/definitions/`; Telegram and WhatsApp use shared runtime and task queue helpers. `src/agent/orchestratingRuntime.ts` wraps every engine to run [sub-agents](#sub-agents), which live in `src/agent/subagents.ts`.
 
 ## 📄 License
 

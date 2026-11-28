@@ -1,4 +1,5 @@
 import { createRuntime } from "../engine/createRuntime";
+import { OrchestratingRuntime } from "./orchestratingRuntime";
 import type {
 	AgentRuntime,
 	RuntimeConfig,
@@ -54,7 +55,7 @@ export class TaskRunner {
 		}
 
 		const created = createRuntime(config, tools);
-		this._runtime = created.runtime;
+		this._runtime = new OrchestratingRuntime(created.runtime, config);
 		this.unsubscribeEvents = this._runtime.onEvent((e) => {
 			this.lastActivityAt = Date.now();
 			if (e.type === "error") this.runError = e.message;

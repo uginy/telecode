@@ -2,6 +2,11 @@
 
 All notable changes to the "telecode-ai" extension will be documented in this file.
 
+## [Unreleased]
+
+- Added parallel sub-agents: for a task such as "check the project from several angles" the agent can start up to 5 read-only sub-agents at once, each with its own role, provider, model and reasoning level, and then write one answer from their reports. It works with every provider, Claude Code, Codex and Antigravity CLIs included, in VS Code, Telegram and WhatsApp. Sub-agents can only read and search files, stop after 10 minutes, and stop with the task. See the README.
+- The About tab heading is now "What's new" and lists sub-agents first.
+
 ## [0.2.2] - 2026-11-21
 
 - Claude Code CLI model list: dropped the bare `fable`/`opus`/`sonnet`/`haiku` aliases; it shows `default` and the versioned models only.

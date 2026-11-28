@@ -88,6 +88,7 @@ export interface Translations {
   about_feature_multimodal: string;
   about_feature_subscriptions: string;
   about_whatsnew_title: string;
+  about_new_subagents: string;
   about_new_cli: string;
   about_new_providers: string;
   about_new_models: string;
@@ -301,7 +302,8 @@ const TRANSLATIONS: Record<Language, Translations> = {
     about_feature_remote: 'Удалённое управление через Telegram и WhatsApp, пока VS Code открыт на вашей машине.',
     about_feature_multimodal: '15 провайдеров по API-ключу, локальные Ollama и LM Studio и любой OpenAI-совместимый сервер.',
     about_feature_subscriptions: 'Подписки через локальные CLI: Claude Code, Codex и Antigravity выполняют задачи по тарифу, под которым вы в них вошли.',
-    about_whatsnew_title: 'Что нового в 0.2.0',
+    about_whatsnew_title: 'Что нового',
+    about_new_subagents: 'Параллельные субагенты: попросите проверить проект «под разными углами», и агент запустит до 5 субагентов только на чтение, каждого на своём провайдере, модели и уровне рассуждения, а потом сведёт их отчёты в один ответ. Работает с любым провайдером, включая CLI.',
     about_new_cli: 'Подписки через локальные CLI: Claude Code, Codex и Antigravity берут задачу целиком и работают по вашему тарифу. «Профиль безопасности» задаёт их режим разрешений, а сессия CLI продолжается от задачи к задаче.',
     about_new_providers: 'Выбор провайдера из списка с группами. Добавлены xAI, DeepSeek, Mistral, Groq, Cerebras, Z.AI, Fireworks, Together, Kimi For Coding и LM Studio.',
     about_new_models: 'Список моделей загружается из API провайдера сразу при его выборе, новые сверху, поэтому свежие модели появляются без обновления TeleCode.',
@@ -510,7 +512,8 @@ const TRANSLATIONS: Record<Language, Translations> = {
     about_feature_remote: 'Telegram and WhatsApp remote control: run tasks from your phone while VS Code stays open.',
     about_feature_multimodal: '15 API providers, local Ollama and LM Studio, and any OpenAI-compatible server.',
     about_feature_subscriptions: 'Subscriptions through local CLIs: Claude Code, Codex and Antigravity run tasks on the plan you are signed in to.',
-    about_whatsnew_title: "What's new in 0.2.0",
+    about_whatsnew_title: "What's new",
+    about_new_subagents: 'Parallel sub-agents: ask to check the project "from several angles" and the agent starts up to 5 read-only sub-agents, each on its own provider, model and reasoning level, then merges their reports into one answer. Works with any provider, CLIs included.',
     about_new_cli: 'Subscriptions through local CLIs: Claude Code, Codex and Antigravity take the whole task on your own plan. The Safe Mode Profile sets their permission mode, and the CLI session continues from task to task.',
     about_new_providers: 'Provider dropdown grouped by type. Added xAI, DeepSeek, Mistral, Groq, Cerebras, Z.AI, Fireworks, Together, Kimi For Coding and LM Studio.',
     about_new_models: "Models load live from the provider's API as soon as you pick it, newest first, so new releases appear without a TeleCode update.",
