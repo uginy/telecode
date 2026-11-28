@@ -23,5 +23,6 @@ builds/**
 *.vsix
 .env*
 docs/**
+specs/**
 bun.lockb
 eslint.config.*
